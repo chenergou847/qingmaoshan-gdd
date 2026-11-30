@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蛊真人 · 青茅山｜建筑与自然景观参考图板</title>
+<style>
+:root{--bg:#121513;--panel:#181d19;--ink:#e7e2d6;--muted:#9aa697;--dim:#778176;--line:#2a322b;--jade:#7e9c86;--blood:#9a4a3f;--gold:#b08d57}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1440px;margin:0 auto;padding:0 30px}
+header{padding:76px 0 42px;border-bottom:1px solid var(--line);background:radial-gradient(900px 420px at 18% -10%,#1d2a22 0%,rgba(18,21,19,0) 62%)}
+.kicker{font-size:11px;letter-spacing:.32em;color:var(--jade);text-transform:uppercase}
+h1{font-family:"Noto Serif SC","Songti SC",SimSun,serif;font-size:clamp(32px,5.2vw,62px);line-height:1.14;margin:16px 0 12px;font-weight:600;letter-spacing:.04em}
+.sub{max-width:820px;color:var(--muted);font-size:15px;margin:0}
+.meta-top{margin-top:22px;font-size:12px;color:var(--dim);letter-spacing:.08em}
+.nav{position:sticky;top:0;z-index:20;background:rgba(18,21,19,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:8px;overflow-x:auto;padding:11px 30px}
+.nav a{flex:0 0 auto;font-size:12px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);padding:6px 11px;border-radius:999px}
+.nav a:hover{color:var(--ink);border-color:var(--jade)}
+.short{padding:30px 0 6px}
+.short h2{font-family:"Noto Serif SC",serif;font-size:18px;font-weight:500;letter-spacing:.14em;color:var(--muted);margin:0 0 14px}
+.shortlist{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.shot{position:relative;display:block;overflow:hidden;border:1px solid var(--line);background:#0d100e}
+.shot img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;filter:saturate(.92);transition:transform .5s ease,filter .5s}
+.shot:hover img{transform:scale(1.04);filter:saturate(1.05)}
+.shot span{position:absolute;left:0;right:0;bottom:0;padding:18px 9px 7px;font-size:11px;color:#eee;background:linear-gradient(to top,rgba(8,10,9,.9),rgba(8,10,9,0));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot b{color:var(--jade);margin-right:6px;font-family:ui-monospace,monospace}
+section{padding:58px 0 30px;border-bottom:1px solid #232a24;scroll-margin-top:56px}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:6px}
+.sec-no{font:11px/1 ui-monospace,Consolas,monospace;letter-spacing:.22em;color:var(--jade)}
+h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:clamp(24px,3vw,34px);font-weight:600;margin:0;letter-spacing:.06em}
+.sec-sub{margin:4px 0 0;color:var(--dim);font-size:12px;letter-spacing:.14em}
+.lead{max-width:860px;color:#a7b0a3;font-size:14px;margin:14px 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden}
+.imgbox{display:block;background:#0d100e;aspect-ratio:4/3;overflow:hidden}
+.imgbox img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92);transition:transform .55s ease,filter .55s}
+.card:hover .imgbox img{transform:scale(1.03);filter:saturate(1.04)}
+.body{padding:14px 16px 15px;display:flex;flex-direction:column;gap:7px;flex:1}
+.num{font:10px/1 ui-monospace,Consolas,monospace;letter-spacing:.18em;color:var(--jade)}
+h3{font-family:"Noto Serif SC",serif;font-size:17px;font-weight:600;margin:0;line-height:1.45}
+.note{margin:0;font-size:12.5px;color:var(--muted);line-height:1.75}
+.meta{margin:auto 0 0;padding-top:9px;border-top:1px solid var(--line);font-size:10.5px;color:var(--dim);letter-spacing:.03em}
+.meta a{color:var(--jade)}
+.notes{display:flex;gap:40px;justify-content:space-between;align-items:flex-end;margin-top:26px}
+.notes h4{font-family:"Noto Serif SC",serif;font-size:13px;letter-spacing:.16em;color:var(--gold);margin:0 0 8px;font-weight:500}
+.notes ul{margin:0;padding-left:17px;color:#a7b0a3;font-size:12.5px;line-height:1.85;max-width:820px}
+.imgbox.contain img{object-fit:contain}
+.paintings{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+.paintings .imgbox{aspect-ratio:3/2}
+.kw{margin:0;color:var(--dim);font-size:11px;letter-spacing:.04em;text-align:right;max-width:340px}
+.linkcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.linkcard{display:block;padding:20px;border:1px solid var(--line);background:var(--panel);min-height:150px}
+.linkcard:hover{border-color:var(--jade)}
+.linkcard h3{margin:8px 0 6px}
+.linkcard p{margin:0;color:var(--muted);font-size:12.5px}
+footer{padding:44px 0 60px;color:var(--dim);font-size:12px}
+footer b{color:var(--muted);font-weight:500}
+@media(max-width:900px){.shortlist{grid-template-columns:repeat(3,1fr)}.notes{display:block}.kw{text-align:left;margin-top:12px}}
+@media(max-width:560px){.wrap{padding:0 18px}header{padding:52px 0 30px}.grid{grid-template-columns:1fr}.shortlist{grid-template-columns:repeat(2,1fr)}section{padding:40px 0 22px}.nav .wrap{padding:10px 18px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="kicker">Reverend Insanity · Qingmao Mountain · Art Reference</p>
+<h1>蛊真人 · 青茅山<br>建筑与自然景观参考</h1>
+<p class="sub">为“南疆水墨写实”准备的第一批实景参考：千层竹楼、雨夜灯火、瀑布山镇、红土断崖、溶洞暗河、云上鹤群。每张图只回答一个制作问题。这里的“南疆”指原著五域中的南疆，不是新疆。</p>
+<p class="meta-top">湿 · 青 · 蛊光　｜　45 张实景/公版图　｜　2026-12-01</p>
+</div></header>
+<nav class="nav"><div class="wrap">
+<a href="#guyue">01 古月山寨</a><a href="#shanjiao">02 山脚</a><a href="#baijia">03 白家寨</a><a href="#xiongjia">04 熊家寨</a><a href="#houshan">05 后山</a><a href="#didi">06 地底</a><a href="#shanding">07 山顶</a><a href="#shuimo">08 水墨</a><a href="#concept">09 气氛</a><a href="#license">10 版权</a>
+</div></nav>
+<div class="wrap short"><h2>先看六张</h2><div class="shortlist"><a class="shot" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/Xijiang%20Qianhu%20Miaozhai.Skyline.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Xijiang%20Qianhu%20Miaozhai.Skyline.jpg?width=900" alt="西江千户苗寨·全景" loading="lazy" decoding="async">
+<span><b>A1</b>西江千户苗寨·全景</span></a><a class="shot" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/Xi%20jiang%20Qianhu%20Miao%20Village%20night%20view.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Xi%20jiang%20Qianhu%20Miao%20Village%20night%20view.jpg?width=900" alt="西江千户苗寨·雨夜" loading="lazy" decoding="async">
+<span><b>A2</b>西江千户苗寨·雨夜</span></a><a class="shot" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/1%20furong%20aerial%20panorama%202017.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/1%20furong%20aerial%20panorama%202017.jpg?width=900" alt="芙蓉镇·瀑布上的山镇" loading="lazy" decoding="async">
+<span><b>A12</b>芙蓉镇·瀑布上的山镇</span></a><a class="shot" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/Inside%20Zhijin%20Cave%202019%2001.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Inside%20Zhijin%20Cave%202019%2001.jpg?width=900" alt="织金洞·紫光洞厅" loading="lazy" decoding="async">
+<span><b>F2</b>织金洞·紫光洞厅</span></a><a class="shot" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/Li%20River%208%20hills%20in%20mist%20near%20Guilin.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Li%20River%208%20hills%20in%20mist%20near%20Guilin.jpg?width=900" alt="漓江·雾中峰林" loading="lazy" decoding="async">
+<span><b>B5</b>漓江·雾中峰林</span></a><a class="shot" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/1%20dongchuan%20hongtudi%20panorama%202018.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/1%20dongchuan%20hongtudi%20panorama%202018.jpg?width=900" alt="东川红土地·色带" loading="lazy" decoding="async">
+<span><b>D2</b>东川红土地·色带</span></a></div></div>
+<section id="guyue">
+<div class="wrap">
+<div class="sec-head"><span class="sec-no">01</span><div><h2>古月山寨</h2><p class="sec-sub">千层竹楼 · 吊脚 · 窄巷 · 雨夜灯火</p></div></div>
+<p class="lead">一座住过几代人的家族寨子，怎么在垂直山体上成立；玩家要能一眼读懂层级与权力。看三件事：屋顶怎么叠、底层怎么架空、夜里哪一层先亮。</p>
+<div class="grid"><article class="card">
+<a class="imgbox" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/Xijiang%20Qianhu%20Miaozhai.Skyline.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Xijiang%20Qianhu%20Miaozhai.Skyline.jpg?width=1400" alt="西江千户苗寨·全景" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">A1</span>
+<h3>西江千户苗寨·全景</h3>
+<p class="note">整座寨子沿山体层层跌落，屋脊线像等高线。借“千层”的排布逻辑：3–4 个台地加密集坡屋顶就能读出来，不必真盖一千层。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:Xijiang_Qianhu_Miaozhai.Skyline.jpg" target="_blank" rel="noopener">Commons 原页</a> · Popolon · CC BY-SA 4.0</p>
+</div></article><article class="card">
+<a class="imgbox" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/Xi%20jiang%20Qianhu%20Miao%20Village%20night%20view.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Xi%20jiang%20Qianhu%20Miao%20Village%20night%20view.jpg?width=1400" alt="西江千户苗寨·雨夜" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">A2</span>
+<h3>西江千户苗寨·雨夜</h3>
+<p class="note">湿屋顶反光、暖黄窗光、蓝灰雨雾。借“灯火一层层亮到山脚”；每层亮度要有差，不能一片均匀金。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:Xi_jiang_Qianhu_Miao_Village_night_view.jpg" target="_blank" rel="noopener">Commons 原页</a> · Hhhh2 · CC BY-SA 4.0</p>
+</div></article><article class="card">
+<a class="imgbox" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/Xijiang%20Qianhu%20Miaozhai.river.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Xijiang%20Qianhu%20Miaozhai.river.jpg?width=1400" alt="西江千户苗寨·临水吊脚楼" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">A3</span>
+<h3>西江千户苗寨·临水吊脚楼</h3>
+<p class="note">吊脚楼与水面、道路的高差，底层架空。借剖面关系：架空层放杂物，二层住人，深檐挑出。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:Xijiang_Qianhu_Miaozhai.river.jpg" target="_blank" rel="noopener">Commons 原页</a> · Popolon · CC BY-SA 4.0</p>
+</div></article><article class="card">
+<a class="imgbox" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/Daihouse.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Daihouse.jpg?width=1400" alt="傣族竹楼·构造" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">A4</span>
+<h3>傣族竹楼·构造</h3>
+<p class="note">竹楼原型：架空、陡坡屋顶、竹木墙体、深檐。借构造与材质，屋顶可换茅草或竹瓦。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:Daihouse.jpg" target="_blank" rel="noopener">Commons 原页</a> · Chlukoe · CC BY-SA 4.0</p>
+</div></article><article class="card">
+<a class="imgbox" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/Dai%20village.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Dai%20village.jpg?width=1400" alt="傣族村寨·群体布局" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">A5</span>
+<h3>傣族村寨·群体布局</h3>
+<p class="note">屋群顺坡、屋脊同向、树穿插。分辨率不高，只看群体布局，不看细节。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:Dai_village.jpg" target="_blank" rel="noopener">Commons 原页</a> · ExxaZhan · CC BY-SA 4.0</p>
+</div></article><article class="card">
+<a class="imgbox" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/Zhaoxing%20at%20night.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Zhaoxing%20at%20night.jpg?width=1400" alt="肇兴侗寨·鼓楼夜景" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">A6</span>
+<h3>肇兴侗寨·鼓楼夜景</h3>
+<p class="note">鼓楼是垂直坐标，夜里像一盏灯。借“公堂/家族权力”的视觉中心；金顶别过曝。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:Zhaoxing_at_night.jpg" target="_blank" rel="noopener">Commons 原页</a> · Rutger van der Maar · CC BY 2.0</p>
+</div></article><article class="card">
+<a class="imgbox contain" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/ZhaoxingDrumTower.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/ZhaoxingDrumTower.jpg?width=1400" alt="肇兴侗寨·雾中鼓楼" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">A7</span>
+<h3>肇兴侗寨·雾中鼓楼</h3>
+<p class="note">鼓楼层层出檐，雾把背景压平。借木构塔楼的节奏与“家族坐标”；这张比夜景更适合做结构参考。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:ZhaoxingDrumTower.jpg" target="_blank" rel="noopener">Commons 原页</a> · User:Doron · CC BY-SA 3.0</p>
+</div></article><article class="card">
+<a class="imgbox contain" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/%E6%B9%96%E5%8D%97%C2%B7%E5%87%A4%E5%87%B0%C2%B7%E8%8B%97%E5%AF%A8%20-%20panoramio.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/%E6%B9%96%E5%8D%97%C2%B7%E5%87%A4%E5%87%B0%C2%B7%E8%8B%97%E5%AF%A8%20-%20panoramio.jpg?width=1400" alt="凤凰苗寨·石墙窄巷" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">A8</span>
+<h3>凤凰苗寨·石墙窄巷</h3>
+<p class="note">石砌墙基、石板路、黄土墙。借山寨的“硬”界面：寨墙、阶步、门洞。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:%E6%B9%96%E5%8D%97%C2%B7%E5%87%A4%E5%87%B0%C2%B7%E8%8B%97%E5%AF%A8_-_panoramio.jpg" target="_blank" rel="noopener">Commons 原页</a> · crongbin · CC BY-SA 3.0</p>
+</div></article><article class="card">
+<a class="imgbox" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/Hailongtun%20Tusi%20Fortress%20%2854393914287%29.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Hailongtun%20Tusi%20Fortress%20%2854393914287%29.jpg?width=1400" alt="海龙屯·石砌寨门" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">A9</span>
+<h3>海龙屯·石砌寨门</h3>
+<p class="note">石砌寨门，门洞比例厚重。借东大门：门额、门栓、火把位、门内影壁。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:Hailongtun_Tusi_Fortress_(54393914287).jpg" target="_blank" rel="noopener">Commons 原页</a> · xiquinhosilva · CC BY 2.0</p>
+</div></article><article class="card">
+<a class="imgbox contain" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/%E6%B5%B7%E9%BE%99%E5%B1%AF%20%E5%9F%8E%E5%A2%99.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/%E6%B5%B7%E9%BE%99%E5%B1%AF%20%E5%9F%8E%E5%A2%99.jpg?width=1400" alt="海龙屯·毛石城墙" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">A10</span>
+<h3>海龙屯·毛石城墙</h3>
+<p class="note">毛石墙随山势走，表面不规则。借防御工事；不要做成整齐砖墙。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:%E6%B5%B7%E9%BE%99%E5%B1%AF_%E5%9F%8E%E5%A2%99.jpg" target="_blank" rel="noopener">Commons 原页</a> · Alphaarea · CC BY-SA 4.0</p>
+</div></article><article class="card">
+<a class="imgbox" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/Hangingtemple20190929.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Hangingtemple20190929.jpg?width=1400" alt="悬空寺·贴崖木构" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">A11</span>
+<h3>悬空寺·贴崖木构</h3>
+<p class="note">贴崖木构、斜撑、栈道。借“崖壁上的居所/栈道”；结构逻辑比造型更重要。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:Hangingtemple20190929.jpg" target="_blank" rel="noopener">Commons 原页</a> · Charlie fong · CC BY-SA 4.0</p>
+</div></article><article class="card">
+<a class="imgbox" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/1%20furong%20aerial%20panorama%202017.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/1%20furong%20aerial%20panorama%202017.jpg?width=1400" alt="芙蓉镇·瀑布上的山镇" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">A12</span>
+<h3>芙蓉镇·瀑布上的山镇</h3>
+<p class="note">瀑布穿镇，吊脚楼贴在瀑布两侧。白家寨的整体构图可直接从这里来。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:1_furong_aerial_panorama_2017.jpg" target="_blank" rel="noopener">Commons 原页</a> · Chensiyuan · CC BY-SA 4.0</p>
+</div></article><article class="card">
+<a class="imgbox contain" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/Furongzhen%20nuit.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Furongzhen%20nuit.jpg?width=1400" alt="芙蓉镇·夜瀑与暖灯" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">A13</span>
+<h3>芙蓉镇·夜瀑与暖灯</h3>
+<p class="note">夜瀑、暖灯、湿石阶。借雨夜白家寨的冷暖对比；水雾把灯光晕开。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:Furongzhen_nuit.jpg" target="_blank" rel="noopener">Commons 原页</a> · Popolon · CC BY-SA 4.0</p>
+</div></article></div>
+<div class="notes"><div><h4>资产落地</h4><ul><li>吊脚楼做 3 个层高模块：民居、蛊室、商铺；檐口差 0.8–1.2 m，同屏叠 4 层以上就能读出“千层”。</li><li>寨门用石砌门洞加木门/门楼，门内接窄巷与阶步；东大门单独做一套破损状态。</li><li>竹索、栈道连接上下台地，兼作攀爬与追逃路线；栏杆要低、要晃。</li><li>鼓楼只做一座，放在视觉中心，兼作公堂/议事；不要在每层台地都放鼓楼。</li><li>西江、肇兴、芙蓉镇都有旅游改造：取屋顶、层叠、材料，不取招牌、灯笼、商铺立面。</li></ul></div><p class="kw">继续找图：吊脚楼、苗寨、侗寨鼓楼、风雨桥、海龙屯、悬空寺、Furong Town、Miao village night</p></div>
+</div></section><section id="shanjiao">
+<div class="wrap">
+<div class="sec-head"><span class="sec-no">02</span><div><h2>山脚凡人聚落</h2><p class="sec-sub">雨 · 稻田 · 渡口 · 商道</p></div></div>
+<p class="lead">凡人聚落要有生活感，和山寨的“权力”区分开。画面靠水田、泥路、木桥和低矮屋檐，不靠奇观。</p>
+<div class="grid"><article class="card">
+<a class="imgbox" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/Yuanyang%20Hani%20Rice%20Terraces%20at%20Sunrise.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Yuanyang%20Hani%20Rice%20Terraces%20at%20Sunrise.jpg?width=1400" alt="元阳梯田·晨雾" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">B1</span>
+<h3>元阳梯田·晨雾</h3>
+<p class="note">梯田在晨雾里只剩等高线。借山脚稻田的“水镜”与冷蓝晨色。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:Yuanyang_Hani_Rice_Terraces_at_Sunrise.jpg" target="_blank" rel="noopener">Commons 原页</a> · Chiu Ho-yang · CC BY-SA 2.0</p>
+</div></article><article class="card">
+<a class="imgbox" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/Terrace%20field%20yunnan%20china%20denoised.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Terrace%20field%20yunnan%20china%20denoised.jpg?width=1400" alt="元阳梯田·田埂肌理" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">B2</span>
+<h3>元阳梯田·田埂肌理</h3>
+<p class="note">田埂曲线、湿泥、草埂、积水。借近景材质，不要只做远景图案。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:Terrace_field_yunnan_china_denoised.jpg" target="_blank" rel="noopener">Commons 原页</a> · Jialiang Gao · CC BY-SA 3.0</p>
+</div></article><article class="card">
+<a class="imgbox" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/Libo%2C%20Qiannan%2C%20Guizhou%2C%20China%20-%20panoramio%20%2810%29.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Libo%2C%20Qiannan%2C%20Guizhou%2C%20China%20-%20panoramio%20%2810%29.jpg?width=1400" alt="荔波·喀斯特稻田村道" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">B3</span>
+<h3>荔波·喀斯特稻田村道</h3>
+<p class="note">喀斯特峰林、稻田、村道。借山脚聚落的全景关系：山是背景，田是前景，村在中间。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:Libo,_Qiannan,_Guizhou,_China_-_panoramio_(10).jpg" target="_blank" rel="noopener">Commons 原页</a> · 牛糞 · CC BY-SA 3.0</p>
+</div></article><article class="card">
+<a class="imgbox" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/Chengyang%20Yongji%20wind-and-rain%20bridge.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Chengyang%20Yongji%20wind-and-rain%20bridge.jpg?width=1400" alt="程阳·风雨桥" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">B4</span>
+<h3>程阳·风雨桥</h3>
+<p class="note">风雨桥跨河，桥上有廊。借渡口/商道节点；桥头可做交易与情报点。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:Chengyang_Yongji_wind-and-rain_bridge.jpg" target="_blank" rel="noopener">Commons 原页</a> · Rutger van der Maar · CC BY 2.0</p>
+</div></article><article class="card">
+<a class="imgbox" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/Li%20River%208%20hills%20in%20mist%20near%20Guilin.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Li%20River%208%20hills%20in%20mist%20near%20Guilin.jpg?width=1400" alt="漓江·雾中峰林" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">B5</span>
+<h3>漓江·雾中峰林</h3>
+<p class="note">雾把山切成层。借水墨留白；远景不需要细节。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:Li_River_8_hills_in_mist_near_Guilin.jpg" target="_blank" rel="noopener">Commons 原页</a> · Dcrjsr · CC BY-SA 3.0</p>
+</div></article></div>
+<div class="notes"><div><h4>资产落地</h4><ul><li>稻田做水镜、泥埂两套材质；雨天反光，晴天偏黄绿。</li><li>商道用石板、车辙、泥；渡口用木栈桥与竹筏，桥头放商队货堆。</li><li>凡人屋顶用茅草/树皮，低于山寨的瓦顶，拉开贫富与权力。</li><li>风雨桥做商队节点兼情报点，桥廊里挂货签与灯。</li></ul></div><p class="kw">继续找图：梯田、加榜梯田、龙脊、渡口、风雨桥、Li River、rice terraces</p></div>
+</div></section><section id="baijia">
+<div class="wrap">
+<div class="sec-head"><span class="sec-no">03</span><div><h2>白家寨</h2><p class="sec-sub">瀑布 · 冰挂 · 水雾</p></div></div>
+<p class="lead">白家以瀑布、冰挂为地标，要让水成为关卡的一部分，而不是背景板。先拆瀑布的层次，再决定建筑贴在哪一层。</p>
+<div class="grid"><article class="card">
+<a class="imgbox" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/2011%20%E5%B9%BF%E8%A5%BF%20%E5%B4%87%E5%B7%A6%20%E5%BE%B7%E5%A4%A9%E7%80%91%E5%B8%83%20-%20panoramio%20%286%29.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/2011%20%E5%B9%BF%E8%A5%BF%20%E5%B4%87%E5%B7%A6%20%E5%BE%B7%E5%A4%A9%E7%80%91%E5%B8%83%20-%20panoramio%20%286%29.jpg?width=1400" alt="德天瀑布·多级钙华" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">C1</span>
+<h3>德天瀑布·多级钙华</h3>
+<p class="note">多级瀑布、钙华台地、蓝绿水面。借白家寨的水系层次，不要只做一堵水墙。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:2011_%E5%B9%BF%E8%A5%BF_%E5%B4%87%E5%B7%A6_%E5%BE%B7%E5%A4%A9%E7%80%91%E5%B8%83_-_panoramio_(6).jpg" target="_blank" rel="noopener">Commons 原页</a> · 张元柏 · CC BY-SA 3.0</p>
+</div></article><article class="card">
+<a class="imgbox" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/%E9%BB%84%E6%9E%9C%E6%A0%91%E5%A4%A7%E7%80%91%E5%B8%83%2001.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/%E9%BB%84%E6%9E%9C%E6%A0%91%E5%A4%A7%E7%80%91%E5%B8%83%2001.jpg?width=1400" alt="黄果树大瀑布·主瀑尺度" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">C2</span>
+<h3>黄果树大瀑布·主瀑尺度</h3>
+<p class="note">单级大瀑布的压迫感。借主瀑尺度；水帘洞与观景台可做探索路线。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:%E9%BB%84%E6%9E%9C%E6%A0%91%E5%A4%A7%E7%80%91%E5%B8%83_01.jpg" target="_blank" rel="noopener">Commons 原页</a> · Liuxingy · CC BY-SA 4.0</p>
+</div></article><article class="card">
+<a class="imgbox" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/Huangguoshu%20Waterfall%20during%20night%20tour%20%2820230403210211%29.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Huangguoshu%20Waterfall%20during%20night%20tour%20%2820230403210211%29.jpg?width=1400" alt="黄果树·夜游彩光" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">C3</span>
+<h3>黄果树·夜游彩光</h3>
+<p class="note">彩光打在水雾上。借蛊光的局部色光；游戏里应更克制，只留 1–2 个色相。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:Huangguoshu_Waterfall_during_night_tour_(20230403210211).jpg" target="_blank" rel="noopener">Commons 原页</a> · N509FZ · CC BY-SA 4.0</p>
+</div></article><article class="card">
+<a class="imgbox contain" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/%E5%B0%96%E6%9C%B5%E6%9C%B5%E7%80%91%E5%B8%83.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/%E5%B0%96%E6%9C%B5%E6%9C%B5%E7%80%91%E5%B8%83.jpg?width=1400" alt="尖朵朵瀑布·崖壁细流" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">C4</span>
+<h3>尖朵朵瀑布·崖壁细流</h3>
+<p class="note">细长瀑布从整面崖壁落下。借“崖壁加细水”的竖向构图。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:%E5%B0%96%E6%9C%B5%E6%9C%B5%E7%80%91%E5%B8%83.jpg" target="_blank" rel="noopener">Commons 原页</a> · Lcsm · CC BY-SA 3.0</p>
+</div></article><article class="card">
+<a class="imgbox" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/%E5%86%B0%E7%80%91%E5%B8%83%20-%20Frozen%20Waterfall%20-%202012.10%20-%20panoramio.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/%E5%86%B0%E7%80%91%E5%B8%83%20-%20Frozen%20Waterfall%20-%202012.10%20-%20panoramio.jpg?width=1400" alt="冰瀑·水帘冻结" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">C5</span>
+<h3>冰瀑·水帘冻结</h3>
+<p class="note">水帘冻结成冰柱。借白家寨冬季/冰挂资产；要有水滴垂坠感，不是雪堆。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:%E5%86%B0%E7%80%91%E5%B8%83_-_Frozen_Waterfall_-_2012.10_-_panoramio.jpg" target="_blank" rel="noopener">Commons 原页</a> · rheins · CC BY 3.0</p>
+</div></article></div>
+<div class="notes"><div><h4>资产落地</h4><ul><li>瀑布拆四层：水口、水帘、底潭、水雾；每层独立特效与音效。</li><li>建筑贴崖或跨瀑，栈道从瀑布后穿过，参考水帘洞。</li><li>冰挂做“水帘冻结”的变体，不换整套建筑资产。</li><li>夜景只打 1–2 个色相，避免彩灯游乐园感。</li></ul></div><p class="kw">继续找图：德天瀑布、黄果树、芙蓉镇、冰瀑、Detian Falls、frozen waterfall</p></div>
+</div></section><section id="xiongjia">
+<div class="wrap">
+<div class="sec-head"><span class="sec-no">04</span><div><h2>熊家寨</h2><p class="sec-sub">红土 · 断崖 · 层理</p></div></div>
+<p class="lead">红土断崖要有攻击性，和古月的青绿形成互补。关键不是“红”，是红层的层理、侵蚀沟和湿亮表面。</p>
+<div class="grid"><article class="card">
+<a class="imgbox" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/Enshi%20Grand%20Canyon%2020240725.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Enshi%20Grand%20Canyon%2020240725.jpg?width=1400" alt="恩施大峡谷·垂直崖壁" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">D1</span>
+<h3>恩施大峡谷·垂直崖壁</h3>
+<p class="note">垂直崖壁、植被沿裂隙生长。借断崖体块；把岩石换成红层。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:Enshi_Grand_Canyon_20240725.jpg" target="_blank" rel="noopener">Commons 原页</a> · HoweyYuan · CC BY-SA 4.0</p>
+</div></article><article class="card">
+<a class="imgbox" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/1%20dongchuan%20hongtudi%20panorama%202018.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/1%20dongchuan%20hongtudi%20panorama%202018.jpg?width=1400" alt="东川红土地·色带" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">D2</span>
+<h3>东川红土地·色带</h3>
+<p class="note">红土坡面的色带与侵蚀沟。借红土材质和曲线；红偏赭、砖红，不是纯红。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:1_dongchuan_hongtudi_panorama_2018.jpg" target="_blank" rel="noopener">Commons 原页</a> · Chensiyuan · CC BY-SA 4.0</p>
+</div></article><article class="card">
+<a class="imgbox" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/Chishui%2C%20Zunyi%2C%20Guizhou%2C%20China%20-%20panoramio.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Chishui%2C%20Zunyi%2C%20Guizhou%2C%20China%20-%20panoramio.jpg?width=1400" alt="赤水丹霞·红岩层理" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">D3</span>
+<h3>赤水丹霞·红岩层理</h3>
+<p class="note">红色砂岩的层理与湿亮表面。借血湖岸/赤土崖；层理是关键词。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:Chishui,_Zunyi,_Guizhou,_China_-_panoramio.jpg" target="_blank" rel="noopener">Commons 原页</a> · Nyx Ning · CC BY-SA 3.0</p>
+</div></article><article class="card">
+<a class="imgbox" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/Avatar%20World%2037741-Zhangjiajie%20%2849046811008%29.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Avatar%20World%2037741-Zhangjiajie%20%2849046811008%29.jpg?width=1400" alt="张家界·石英砂岩峰柱" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">D4</span>
+<h3>张家界·石英砂岩峰柱</h3>
+<p class="note">石英砂岩峰柱。借后山/峰林的竖向剪影；不要做成桂林圆山。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:Avatar_World_37741-Zhangjiajie_(49046811008).jpg" target="_blank" rel="noopener">Commons 原页</a> · xiquinhosilva · CC BY 2.0</p>
+</div></article></div>
+<div class="notes"><div><h4>资产落地</h4><ul><li>红层断崖用层理加侵蚀沟，别只换一张红色贴图。</li><li>红土坡做三色带：赭、砖红、暗紫；下雨变亮、变滑。</li><li>矿洞或铁匠铺贴在断崖下，给熊家/铁家交易一个落脚点。</li><li>进熊家地界画面整体偏暖，与古月的青绿形成互补。</li></ul></div><p class="kw">继续找图：丹霞、赤水、东川红土地、恩施大峡谷、Danxia landform、red soil</p></div>
+</div></section><section id="houshan">
+<div class="wrap">
+<div class="sec-head"><span class="sec-no">05</span><div><h2>后山</h2><p class="sec-sub">竹林 · 雾 · 溪谷</p></div></div>
+<p class="lead">竹林与雾是潜行、迷路和伏击的地方。画面要“湿”：竹竿滴水、石头长苔、雾分层。</p>
+<div class="grid"><article class="card">
+<a class="imgbox" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/Shunan%20Bamboo%20Forest%20%2831924833097%29.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Shunan%20Bamboo%20Forest%20%2831924833097%29.jpg?width=1400" alt="蜀南竹海·密度" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">E1</span>
+<h3>蜀南竹海·密度</h3>
+<p class="note">竹海没有地平线，只有竹竿的竖线。借竹林迷宫的密度；风过时整片倾斜。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:Shunan_Bamboo_Forest_(31924833097).jpg" target="_blank" rel="noopener">Commons 原页</a> · David Stanley · CC BY 2.0</p>
+</div></article><article class="card">
+<a class="imgbox" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/Wangyou%20Valley%20%2846147556094%29.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Wangyou%20Valley%20%2846147556094%29.jpg?width=1400" alt="蜀南竹海·溪谷跌水" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">E2</span>
+<h3>蜀南竹海·溪谷跌水</h3>
+<p class="note">竹海中的跌水。借后山溪谷的小瀑布。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:Wangyou_Valley_(46147556094).jpg" target="_blank" rel="noopener">Commons 原页</a> · David Stanley · CC BY 2.0</p>
+</div></article><article class="card">
+<a class="imgbox" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/Bamboo%20trees.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Bamboo%20trees.jpg?width=1400" alt="漓江·江边竹林" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">E3</span>
+<h3>漓江·江边竹林</h3>
+<p class="note">江边竹林，竹竿偏黄绿。借竹材颜色与丛生结构。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:Bamboo_trees.jpg" target="_blank" rel="noopener">Commons 原页</a> · Bernt Rostad · CC BY 2.0</p>
+</div></article><article class="card">
+<a class="imgbox" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/Karst%20peaks%20and%20bamboo%20forest.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Karst%20peaks%20and%20bamboo%20forest.jpg?width=1400" alt="漓江·峰林与竹" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">E4</span>
+<h3>漓江·峰林与竹</h3>
+<p class="note">峰林、竹林、江面。借“青绿”主色：山青、竹青、水青，但明度要拉开。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:Karst_peaks_and_bamboo_forest.jpg" target="_blank" rel="noopener">Commons 原页</a> · Bernt Rostad · CC BY 2.0</p>
+</div></article><article class="card">
+<a class="imgbox" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/%E5%B0%8F%E4%B8%83%E5%AD%94%E6%8B%89%E9%9B%85%E7%80%91%E5%B8%83%201.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/%E5%B0%8F%E4%B8%83%E5%AD%94%E6%8B%89%E9%9B%85%E7%80%91%E5%B8%83%201.jpg?width=1400" alt="小七孔·苔石叠瀑" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">E5</span>
+<h3>小七孔·苔石叠瀑</h3>
+<p class="note">苔石上的白色叠瀑。借后山溪谷的湿滑感；石头要长苔。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:%E5%B0%8F%E4%B8%83%E5%AD%94%E6%8B%89%E9%9B%85%E7%80%91%E5%B8%83_1.jpg" target="_blank" rel="noopener">Commons 原页</a> · Antigng · CC BY-SA 4.0</p>
+</div></article><article class="card">
+<a class="imgbox" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/%E9%BB%84%E6%9E%9C%E6%A0%91%E5%96%80%E6%96%AF%E7%89%B9%E6%B0%B4%E4%B8%8A%E6%A3%AE%E6%9E%97%2002.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/%E9%BB%84%E6%9E%9C%E6%A0%91%E5%96%80%E6%96%AF%E7%89%B9%E6%B0%B4%E4%B8%8A%E6%A3%AE%E6%9E%97%2002.jpg?width=1400" alt="黄果树·水上森林" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">E6</span>
+<h3>黄果树·水上森林</h3>
+<p class="note">树根泡在水里，石头长满苔。借“湿”的微观材质。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:%E9%BB%84%E6%9E%9C%E6%A0%91%E5%96%80%E6%96%AF%E7%89%B9%E6%B0%B4%E4%B8%8A%E6%A3%AE%E6%9E%97_02.jpg" target="_blank" rel="noopener">Commons 原页</a> · Liuxingy · CC BY-SA 4.0</p>
+</div></article></div>
+<div class="notes"><div><h4>资产落地</h4><ul><li>竹海做 3 种密度：路边竹、可穿行竹、不可穿行竹墙。</li><li>雾分三层：地面雾、竹梢雾、远山雾；潜行时把雾压到角色腰线。</li><li>溪谷石头全部长苔，水面加落叶；脚步声用湿叶/浅水两套。</li><li>竹影投在角色和建筑上，作为潜行遮蔽的视觉提示。</li></ul></div><p class="kw">继续找图：蜀南竹海、竹海、小七孔、苔藓溪谷、bamboo sea、mossy stream</p></div>
+</div></section><section id="didi">
+<div class="wrap">
+<div class="sec-head"><span class="sec-no">06</span><div><h2>地底</h2><p class="sec-sub">溶洞 · 暗河 · 血湖</p></div></div>
+<p class="lead">溶洞、暗河、血湖是秘境。用光制造压迫，不要用数值。先把“黑”留住，再决定哪一块被蛊光照亮。</p>
+<div class="grid"><article class="card">
+<a class="imgbox" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/Zhijin%20Cave%202019%2001.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Zhijin%20Cave%202019%2001.jpg?width=1400" alt="织金洞·洞口大厅" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">F1</span>
+<h3>织金洞·洞口大厅</h3>
+<p class="note">洞口大厅的尺度。借地底入口；用人物或火把做比例尺。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:Zhijin_Cave_2019_01.jpg" target="_blank" rel="noopener">Commons 原页</a> · Esiymbro · CC BY-SA 4.0</p>
+</div></article><article class="card">
+<a class="imgbox" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/Inside%20Zhijin%20Cave%202019%2001.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Inside%20Zhijin%20Cave%202019%2001.jpg?width=1400" alt="织金洞·紫光洞厅" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">F2</span>
+<h3>织金洞·紫光洞厅</h3>
+<p class="note">紫光打在钟乳石上。借蛊光、元石光的局部照明；不要全场亮。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:Inside_Zhijin_Cave_2019_01.jpg" target="_blank" rel="noopener">Commons 原页</a> · Esiymbro · CC BY-SA 4.0</p>
+</div></article><article class="card">
+<a class="imgbox" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/Reed%20Flute%20Cave%2089013-Guilin%20%2844934930442%29.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Reed%20Flute%20Cave%2089013-Guilin%20%2844934930442%29.jpg?width=1400" alt="芦笛岩·七色光" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">F3</span>
+<h3>芦笛岩·七色光</h3>
+<p class="note">七色光。借蛊方彩光；游戏里降低饱和度，避免游乐场感。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:Reed_Flute_Cave_89013-Guilin_(44934930442).jpg" target="_blank" rel="noopener">Commons 原页</a> · xiquinhosilva · CC BY 2.0</p>
+</div></article><article class="card">
+<a class="imgbox" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/Benxi%20Water%20Caves%20-%20By%20boat.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Benxi%20Water%20Caves%20-%20By%20boat.jpg?width=1400" alt="本溪水洞·地下暗河" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">F4</span>
+<h3>本溪水洞·地下暗河</h3>
+<p class="note">地下暗河行船。借血湖/暗河交通；船是天然比例尺。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:Benxi_Water_Caves_-_By_boat.jpg" target="_blank" rel="noopener">Commons 原页</a> · Yoshi Canopus · CC BY-SA 4.0</p>
+</div></article><article class="card">
+<a class="imgbox contain" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/%E8%8D%94%E6%B3%A2-%E5%A4%A7%E4%B8%83%E5%AD%94-%E5%A4%A9%E7%94%9F%E6%A1%A5%20-%20panoramio.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/%E8%8D%94%E6%B3%A2-%E5%A4%A7%E4%B8%83%E5%AD%94-%E5%A4%A9%E7%94%9F%E6%A1%A5%20-%20panoramio.jpg?width=1400" alt="大七孔·天生桥" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">F5</span>
+<h3>大七孔·天生桥</h3>
+<p class="note">巨大天生桥与地缝。借秘境入口的剪影；从亮处走向暗处。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:%E8%8D%94%E6%B3%A2-%E5%A4%A7%E4%B8%83%E5%AD%94-%E5%A4%A9%E7%94%9F%E6%A1%A5_-_panoramio.jpg" target="_blank" rel="noopener">Commons 原页</a> · Nyx Ning · CC BY-SA 3.0</p>
+</div></article></div>
+<div class="notes"><div><h4>资产落地</h4><ul><li>溶洞用“大厅—窄道—暗河”三段式；船和火把做比例尺。</li><li>蛊光只做局部光源，洞顶保持黑；玩家看不到的地方不要补光。</li><li>血湖不找字面“血湖”：红岩岸、赤土、暗红反光、低照度，四件事叠起来。</li><li>七色光只出现在蛊方与元石，不做全场环境光。</li></ul></div><p class="kw">继续找图：织金洞、芦笛岩、本溪水洞、天生桥、karst cave、underground river</p></div>
+</div></section><section id="shanding">
+<div class="wrap">
+<div class="sec-head"><span class="sec-no">07</span><div><h2>山顶</h2><p class="sec-sub">鹤群 · 云海 · 天象</p></div></div>
+<p class="lead">鹤群是灾祸与天象。远景要有事件感：先是云上的黑点，再是翅膀的节奏，最后才是鹤。</p>
+<div class="grid"><article class="card">
+<a class="imgbox" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/Flying%20Area%20%281%29%2C%20Zhalong.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Flying%20Area%20%281%29%2C%20Zhalong.jpg?width=1400" alt="扎龙·丹顶鹤群" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">G1</span>
+<h3>扎龙·丹顶鹤群</h3>
+<p class="note">鹤群在湿地/雪地。借群体站位和羽色；丹顶鹤等于白身、黑颈翅、头顶一点红。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:Flying_Area_(1),_Zhalong.jpg" target="_blank" rel="noopener">Commons 原页</a> · Huanokinhejo · CC BY-SA 4.0</p>
+</div></article><article class="card">
+<a class="imgbox" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/Flock%20of%20Common%20Cranes%20%28Grus%20grus%29%20flies%20in%2C%20at%20Slano%20Kopovo%2C%20Serbia.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Flock%20of%20Common%20Cranes%20%28Grus%20grus%29%20flies%20in%2C%20at%20Slano%20Kopovo%2C%20Serbia.jpg?width=1400" alt="灰鹤群·飞行编队" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">G2</span>
+<h3>灰鹤群·飞行编队</h3>
+<p class="note">飞行编队。借“鹤群掠顶”的剪影与节奏；种类用扎龙/鄱阳的丹顶鹤，不用较真这一张。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:Flock_of_Common_Cranes_(Grus_grus)_flies_in,_at_Slano_Kopovo,_Serbia.jpg" target="_blank" rel="noopener">Commons 原页</a> · Jozefsu · CC BY-SA 4.0</p>
+</div></article><article class="card">
+<a class="imgbox" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/A%20Siberian%20Crane%20Family%20at%20Poyang%20Lake%20on%20December%202023.tif?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/A%20Siberian%20Crane%20Family%20at%20Poyang%20Lake%20on%20December%202023.tif?width=1400" alt="鄱阳湖·白鹤家庭" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">G3</span>
+<h3>鄱阳湖·白鹤家庭</h3>
+<p class="note">白鹤家庭。借体态与长喙；不要做成仙鹤图腾。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:A_Siberian_Crane_Family_at_Poyang_Lake_on_December_2023.tif" target="_blank" rel="noopener">Commons 原页</a> · A Dim Light Chaser · CC BY 4.0</p>
+</div></article><article class="card">
+<a class="imgbox" href="https://commons.wikimedia.org/wiki/Special:Redirect/file/Cloud%20sea%20-%20huangshan.jpg?width=1600" target="_blank" rel="noopener">
+<img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Cloud%20sea%20-%20huangshan.jpg?width=1400" alt="黄山·云海" loading="lazy" decoding="async">
+</a>
+<div class="body">
+<span class="num">G4</span>
+<h3>黄山·云海</h3>
+<p class="note">云海把山切成岛。借山顶远景与留白；鹤群从云上飞过。</p>
+<p class="meta"><a href="https://commons.wikimedia.org/wiki/File:Cloud_sea_-_huangshan.jpg" target="_blank" rel="noopener">Commons 原页</a> · The Pocket · CC BY 2.0</p>
+</div></article></div>
+<div class="notes"><div><h4>资产落地</h4><ul><li>鹤群做 3 个 LOD：单只（近）、小队（中）、远景剪影（天）。</li><li>飞行编队用 V 字或斜线，不要均匀散点；先听到翅声再看到鸟。</li><li>云海把山切成岛，鹤群从云上过；远景不画翅膀细节。</li><li>丹顶鹤配色：白身、黑颈与翅尖、头顶一点红；别做成全白仙鹤。</li></ul></div><p class="kw">继续找图：扎龙、鄱阳湖白鹤、黄山云海、crane flock、sea of clouds</p></div>
+</div></section>
+<section id="shuimo"><div class="wrap">
+<div class="sec-head"><span class="sec-no">08</span><div><h2>水墨底色</h2><p class="sec-sub">墨分五阶 · 青绿低饱和 · 人小山大</p></div></div>
+<p class="lead">把“南疆水墨写实”落到墨色和留白，而不是给画面贴一层水墨滤镜。三张公版画只借方法，不借具体山形。</p>
+<div class="grid paintings"><article class="card">
+<a class="imgbox contain" href="https://images.metmuseum.org/CRDImages/as/web-large/DP212993_4_CRD.jpg" target="_blank" rel="noopener">
+<img src="https://images.metmuseum.org/CRDImages/as/web-large/DP212993_4_CRD.jpg" alt="米友仁《云山图》" loading="lazy" decoding="async">
+</a>
+<div class="body"><span class="num">H1</span><h3>米友仁《云山图》</h3>
+<p class="note">米点皴、云山。借“湿”的墨色层次：淡墨、破墨、留白。</p>
+<p class="meta"><a href="https://www.metmuseum.org/art/collection/search/40007" target="_blank" rel="noopener">Met 原页</a> · Mi Youren · Public Domain</p></div></article><article class="card">
+<a class="imgbox contain" href="https://images.metmuseum.org/CRDImages/as/web-large/DP-36011-002.jpg" target="_blank" rel="noopener">
+<img src="https://images.metmuseum.org/CRDImages/as/web-large/DP-36011-002.jpg" alt="王翚《溪山雨后》" loading="lazy" decoding="async">
+</a>
+<div class="body"><span class="num">H2</span><h3>王翚《溪山雨后》</h3>
+<p class="note">雨后溪山。借“青绿加墨”的冷暖关系。</p>
+<p class="meta"><a href="https://www.metmuseum.org/art/collection/search/49150" target="_blank" rel="noopener">Met 原页</a> · Wang Hui · Public Domain</p></div></article><article class="card">
+<a class="imgbox contain" href="https://images.metmuseum.org/CRDImages/as/web-large/DP154090.jpg" target="_blank" rel="noopener">
+<img src="https://images.metmuseum.org/CRDImages/as/web-large/DP154090.jpg" alt="马远《观瀑图》" loading="lazy" decoding="async">
+</a>
+<div class="body"><span class="num">H3</span><h3>马远《观瀑图》</h3>
+<p class="note">一角构图、留白、观瀑。借镜头：人小山大。</p>
+<p class="meta"><a href="https://www.metmuseum.org/art/collection/search/40086" target="_blank" rel="noopener">Met 原页</a> · Ma Yuan · Public Domain</p></div></article></div>
+<div class="notes"><div><h4>资产落地</h4><ul><li>墨色分五阶：焦、浓、重、淡、清；对应前景、中景、远景、雾、天。</li><li>青绿只做低饱和；蛊虫、元石、血湖才允许高饱和。</li><li>留白用在雾、水面、天空；不要用云纹贴图把画面填满。</li><li>UI 与壁画用赭石、墨、旧纸，和主世界分开。</li></ul></div><p class="kw">继续找图：米友仁、王翚、马远、水墨山水</p></div>
+</div></section>
+<section id="concept"><div class="wrap">
+<div class="sec-head"><span class="sec-no">09</span><div><h2>概念气氛</h2><p class="sec-sub">只看构图，不照搬</p></div></div>
+<p class="lead">以下不是资产参考，是构图与气氛参考。它们有明确版权，只用于内部讨论；不要截取、描图或放进对外宣传物料。</p>
+<div class="linkcards"><a class="linkcard" href="https://virtuosgames.artstation.com/projects/x3Jlv2" target="_blank" rel="noopener"><span class="num">I1 · ArtStation</span><h3>Virtuos · Mountain Village（唐风山村）</h3><p>唐风山村，日/夜/桥/街四张。借“山寨的完整生活切片”与昼夜气氛。</p></a><a class="linkcard" href="https://zhou2014.artstation.com/projects/WmBqXG" target="_blank" rel="noopener"><span class="num">I2 · ArtStation</span><h3>Wenting Zhou · 十二渡 造假村</h3><p>深山村落加崖居。借“村贴在山上”的错层与洞居。</p></a><a class="linkcard" href="https://luiau.artstation.com/projects/eROQxP" target="_blank" rel="noopener"><span class="num">I3 · ArtStation</span><h3>LUIAU · 古代村落</h3><p>冷色、压迫、错落地形。借“山压人”的构图。</p></a><a class="linkcard" href="https://tangyw.artstation.com/projects/zAQvmm" target="_blank" rel="noopener"><span class="num">I4 · ArtStation</span><h3>yw tang · 白蛇 捕蛇村</h3><p>峡谷村落、红枫、国画气氛。借“峡谷里的村”与暖冷对比。</p></a><a class="linkcard" href="https://panrongasn.artstation.com/projects/5BNm01" target="_blank" rel="noopener"><span class="num">I5 · ArtStation</span><h3>简繁 · 雪山旁的村落</h3><p>雪山村落。借白家寨冬季变体的屋顶雪线。</p></a><a class="linkcard" href="https://store.steampowered.com/app/814380/" target="_blank" rel="noopener"><span class="num">J1 · Steam</span><h3>《只狼》Steam 页面</h3><p>垂直山城、阴天、雾、抓钩路线。借空间关系，不借角色与建筑。</p></a><a class="linkcard" href="https://store.steampowered.com/app/2215430/" target="_blank" rel="noopener"><span class="num">J2 · Steam</span><h3>《对马岛之魂》Steam 页面</h3><p>风雨色彩、草浪、低饱和自然光。借气候与色彩，不借日本文化符号。</p></a><a class="linkcard" href="https://store.steampowered.com/app/838350/" target="_blank" rel="noopener"><span class="num">J3 · Steam</span><h3>《太吾绘卷》Steam 页面</h3><p>南疆市井与水墨 UI 的气质。借“旧纸与赭石”的界面感。</p></a></div>
+</div></section>
+<section id="license"><div class="wrap">
+<div class="sec-head"><span class="sec-no">10</span><div><h2>版权与归档</h2><p class="sec-sub">用图之前先看这一页</p></div></div>
+<div class="notes"><div><h4>许可</h4><ul>
+<li>Commons 的 CC BY / CC BY-SA：对外展示时保留作者、许可、链接。CC BY-SA 的改绘图若公开发布，按同许可分享；商用前让法务确认。</li>
+<li>Met Open Access：Public Domain / CC0，可商用；仍建议标注来源。</li>
+<li>ArtStation / Steam：仅内部气氛参考；不得直接截取、描图用于成品或宣传，除非拿到授权。</li>
+</ul></div></div>
+<div class="notes"><div><h4>归档建议</h4><ul>
+<li>按区域建文件夹：01_古月山寨、02_山脚、03_白家寨、04_熊家寨、05_后山、06_地底、07_山顶、08_水墨、09_概念。</li>
+<li>文件名：编号_标题_来源_许可.jpg；旁边放 sources.csv，记原页与作者。</li>
+<li>moodboard 只放 1600px 预览；原图单独存，避免工程目录膨胀。</li>
+</ul></div></div>
+</div></section>
+<footer><div class="wrap">
+<p><b>用法</b>：先定每个区域的 3 张“剪影参考”，再定材质与色彩，最后才做细节。剪影不对，细节越多越错。</p>
+<p>仅作美术前期参考；图片版权归原作者，许可见每张图下方标注。</p>
+</div></footer>
+</body></html>
